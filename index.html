@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SCANDIA BOTANI</title>
   <link rel="manifest" href="./manifest.webmanifest">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f5">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212">
   <style>
     :root {
@@ -17,8 +17,10 @@
       --text: #111111;
       --text-muted: #525252;
       --icon-bg: #f0f0f0;
-      --logo-bg: #ffffff;
-      --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --btn-bg: #111111;
+      --btn-text: #ffffff;
+      --danger: #b91c1c;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     }
 
     @media (prefers-color-scheme: dark) {
@@ -31,8 +33,10 @@
         --text: #ffffff;
         --text-muted: #a3a3a3;
         --icon-bg: #2a2a2a;
-        --logo-bg: #ffffff;
-        --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        --btn-bg: #ffffff;
+        --btn-text: #111111;
+        --danger: #f87171;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
       }
     }
 
@@ -45,8 +49,109 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      padding: 28px 16px 48px;
       min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ---- LOGIN SCREEN ---- */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .login-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      margin: 0 auto 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .login-card h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin: 0 0 4px;
+    }
+
+    .login-card p.sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0 0 22px;
+    }
+
+    .nik-input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      text-align: center;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .nik-input:focus {
+      border-color: var(--border-hover);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+
+    .login-btn:active { transform: scale(0.98); }
+    .login-btn:hover { opacity: 0.9; }
+
+    .login-error {
+      color: var(--danger);
+      font-size: 0.78rem;
+      min-height: 18px;
+      margin-top: 10px;
+    }
+
+    /* ---- HUB SCREEN ---- */
+    .hub-screen {
+      padding: 26px 16px 48px;
     }
 
     .container {
@@ -57,44 +162,83 @@
     .header {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 28px;
-      padding-bottom: 20px;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
 
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
     .logo-wrap {
-      background: var(--logo-bg);
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 10px;
+      overflow: hidden;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      box-shadow: var(--shadow);
     }
 
     .logo-wrap img {
-      height: 36px;
-      width: auto;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
-      object-fit: contain;
     }
 
     .brand h1 {
-      font-size: 1.35rem;
+      font-size: 1.2rem;
       font-weight: 800;
       letter-spacing: 0.04em;
-      margin: 0 0 3px;
+      margin: 0 0 2px;
       line-height: 1.15;
     }
 
     .brand p {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       margin: 0;
       letter-spacing: 0.02em;
+    }
+
+    .user-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .user-bar strong {
+      color: var(--text);
+    }
+
+    .logout-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
     }
 
     .grid {
@@ -164,29 +308,66 @@
     }
 
     @media (max-width: 420px) {
-      .logo-wrap img { height: 30px; }
-      .brand h1 { font-size: 1.15rem; }
       .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .card { padding: 16px 10px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="header">
-      <div class="logo-wrap">
-        <img src="./logo-scandia.png" alt="Logo SCANDIA">
-      </div>
-      <div class="brand">
-        <h1>SCANDIA BOTANI</h1>
-        <p>One Screen For All</p>
-      </div>
-    </header>
 
-    <main id="grid" class="grid"></main>
-  </div>
+  <!-- LAYAR LOGIN NIK -->
+  <section id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="login-logo">
+        <img src="https://scandiabotanisquarebogor-hue.github.io/sales-insight/icon-192.png" alt="SCANDIA">
+      </div>
+      <h1>SCANDIA BOTANI</h1>
+      <p class="sub">One Screen For All — Masukkan NIK Karyawan</p>
+      <input
+        id="nikInput"
+        class="nik-input"
+        type="password"
+        inputmode="numeric"
+        autocomplete="off"
+        placeholder="NIK Karyawan"
+        required>
+      <button type="submit" class="login-btn">Masuk</button>
+      <div id="loginError" class="login-error"></div>
+    </form>
+  </section>
+
+  <!-- LAYAR UTAMA HUB -->
+  <section id="hubScreen" class="hub-screen hidden">
+    <div class="container">
+      <header class="header">
+        <div class="brand-row">
+          <div class="logo-wrap">
+            <img src="https://scandiabotanisquarebogor-hue.github.io/sales-insight/icon-192.png" alt="SCANDIA">
+          </div>
+          <div class="brand">
+            <h1>SCANDIA BOTANI</h1>
+            <p>One Screen For All</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="user-bar">
+        <span>Halo, <strong id="userName"></strong> (<span id="userNik"></span>)</span>
+        <button id="logoutBtn" class="logout-btn" type="button">Keluar</button>
+      </div>
+
+      <main id="grid" class="grid"></main>
+    </div>
+  </section>
 
   <script>
+    // Daftar NIK karyawan yang diizinkan (tambahkan baris baru jika perlu)
+    const EMPLOYEES = {
+      '921005442': 'Hilman Hamidi'
+    };
+
+    const STORAGE_KEY = 'scandia_hub_user';
+
     const APPS = [
       {
         name: 'CRM',
@@ -225,21 +406,73 @@
       }
     ];
 
+    const loginScreen = document.getElementById('loginScreen');
+    const hubScreen = document.getElementById('hubScreen');
+    const loginForm = document.getElementById('loginForm');
+    const nikInput = document.getElementById('nikInput');
+    const loginError = document.getElementById('loginError');
+    const userNameEl = document.getElementById('userName');
+    const userNikEl = document.getElementById('userNik');
+    const logoutBtn = document.getElementById('logoutBtn');
     const grid = document.getElementById('grid');
 
-    grid.innerHTML = APPS.map(a => `
-      <a class="card" href="${a.url}">
-        <div class="icon">
-          <img
-            src="${a.icon}"
-            alt="${a.name}"
-            loading="lazy"
-            onerror="this.parentElement.textContent='${a.fallback || '📱'}'">
-        </div>
-        <p class="name">${a.name}</p>
-        <p class="desc">${a.desc}</p>
-      </a>
-    `).join('');
+    function renderApps() {
+      grid.innerHTML = APPS.map(a => `
+        <a class="card" href="${a.url}">
+          <div class="icon">
+            <img
+              src="${a.icon}"
+              alt="${a.name}"
+              loading="lazy"
+              onerror="this.parentElement.textContent='${a.fallback || '📱'}'">
+          </div>
+          <p class="name">${a.name}</p>
+          <p class="desc">${a.desc}</p>
+        </a>
+      `).join('');
+    }
+
+    function showHub(nik, name) {
+      userNameEl.textContent = name;
+      userNikEl.textContent = nik;
+      loginScreen.classList.add('hidden');
+      hubScreen.classList.remove('hidden');
+      renderApps();
+    }
+
+    function showLogin() {
+      hubScreen.classList.add('hidden');
+      loginScreen.classList.remove('hidden');
+      nikInput.value = '';
+      loginError.textContent = '';
+    }
+
+    // Cek sesi tersimpan
+    const savedNik = localStorage.getItem(STORAGE_KEY);
+    if (savedNik && EMPLOYEES[savedNik]) {
+      showHub(savedNik, EMPLOYEES[savedNik]);
+    } else {
+      showLogin();
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nik = nikInput.value.trim();
+      if (EMPLOYEES[nik]) {
+        localStorage.setItem(STORAGE_KEY, nik);
+        loginError.textContent = '';
+        showHub(nik, EMPLOYEES[nik]);
+      } else {
+        loginError.textContent = 'NIK tidak terdaftar. Silakan coba lagi.';
+        nikInput.value = '';
+        nikInput.focus();
+      }
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      showLogin();
+    });
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js');
