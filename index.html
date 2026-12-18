@@ -3,61 +3,190 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My App Hub</title>
+  <title>SCANDIA BOTANI</title>
   <link rel="manifest" href="./manifest.webmanifest">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212">
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f8fafc; color: #0f172a; padding: 20px 16px 40px; }
-    .container { max-width: 640px; margin: 0 auto; }
-    h1 { font-size: 1.35rem; margin: 0 0 4px; }
-    .subtitle { font-size: 0.9rem; color: #64748b; margin: 0 0 16px; }
-    .search {
-      width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1;
-      border-radius: 12px; font-size: 0.95rem; margin-bottom: 18px;
-      background: #fff; outline: none;
+    :root {
+      --bg: #f5f5f5;
+      --surface: #ffffff;
+      --surface-hover: #ebebeb;
+      --border: #d4d4d4;
+      --border-hover: #525252;
+      --text: #111111;
+      --text-muted: #525252;
+      --icon-bg: #f0f0f0;
+      --logo-bg: #ffffff;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     }
-    .search:focus { border-color: #2563eb; }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121212;
+        --surface: #1e1e1e;
+        --surface-hover: #2a2a2a;
+        --border: #333333;
+        --border-hover: #d4d4d4;
+        --text: #ffffff;
+        --text-muted: #a3a3a3;
+        --icon-bg: #2a2a2a;
+        --logo-bg: #ffffff;
+        --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px 16px 48px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-wrap {
+      background: var(--logo-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+    }
+
+    .logo-wrap img {
+      height: 36px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin: 0 0 3px;
+      line-height: 1.15;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0;
+      letter-spacing: 0.02em;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
     }
+
     .card {
-      display: flex; flex-direction: column; align-items: center; text-align: center;
-      background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
-      padding: 18px 12px; text-decoration: none; color: inherit;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-      transition: transform 0.12s, border-color 0.12s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 14px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
-    .card:active { transform: scale(0.97); }
-    .card:hover { border-color: #93c5fd; }
+
+    .card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .card:active {
+      transform: scale(0.97);
+    }
+
     .icon {
-      width: 56px; height: 56px; border-radius: 14px; background: #eff6ff;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.6rem; margin-bottom: 10px; overflow: hidden;
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: var(--icon-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      overflow: hidden;
     }
+
     .icon img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
-    .name { font-size: 0.95rem; font-weight: 600; margin: 0 0 4px; }
-    .desc { font-size: 0.78rem; color: #64748b; margin: 0; line-height: 1.3; }
-    .empty {
-      grid-column: 1 / -1; text-align: center; color: #94a3b8;
-      font-size: 0.9rem; padding: 24px 0;
+
+    .name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin: 0 0 5px;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+
+    .desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    @media (max-width: 420px) {
+      .logo-wrap img { height: 30px; }
+      .brand h1 { font-size: 1.15rem; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .card { padding: 16px 10px; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>My App Hub</h1>
-    <p class="subtitle">Semua aplikasi dalam satu tempat</p>
-    <input id="search" class="search" type="search" placeholder="Cari aplikasi...">
-    <div id="grid" class="grid"></div>
+    <header class="header">
+      <div class="logo-wrap">
+        <img src="./logo-scandia.png" alt="Logo SCANDIA">
+      </div>
+      <div class="brand">
+        <h1>SCANDIA BOTANI</h1>
+        <p>One Screen For All</p>
+      </div>
+    </header>
+
+    <main id="grid" class="grid"></main>
   </div>
 
   <script>
-    // Ganti name, desc, icon (URL gambar di repo masing-masing), fallback, dan url
     const APPS = [
       {
         name: 'CRM',
@@ -98,34 +227,19 @@
 
     const grid = document.getElementById('grid');
 
-    function render(filter = '') {
-      const q = filter.trim().toLowerCase();
-      const filtered = APPS.filter(a =>
-        a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q)
-      );
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '<div class="empty">Aplikasi tidak ditemukan.</div>';
-        return;
-      }
-
-      grid.innerHTML = filtered.map(a => `
-        <a class="card" href="${a.url}">
-          <div class="icon">
-            <img
-              src="${a.icon}"
-              alt="${a.name}"
-              loading="lazy"
-              onerror="this.parentElement.textContent='${a.fallback || '📱'}'">
-          </div>
-          <p class="name">${a.name}</p>
-          <p class="desc">${a.desc}</p>
-        </a>
-      `).join('');
-    }
-
-    document.getElementById('search').addEventListener('input', (e) => render(e.target.value));
-    render();
+    grid.innerHTML = APPS.map(a => `
+      <a class="card" href="${a.url}">
+        <div class="icon">
+          <img
+            src="${a.icon}"
+            alt="${a.name}"
+            loading="lazy"
+            onerror="this.parentElement.textContent='${a.fallback || '📱'}'">
+        </div>
+        <p class="name">${a.name}</p>
+        <p class="desc">${a.desc}</p>
+      </a>
+    `).join('');
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js');
