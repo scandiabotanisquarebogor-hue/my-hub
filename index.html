@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SCANDIA BOTANI</title>
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png" href="./icon-512.png">
-  <link rel="apple-touch-icon" href="./icon-512.png">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f5">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141414">
   <style>
@@ -19,6 +16,8 @@
       --text: #111111;
       --text-muted: #525252;
       --icon-bg: #f0f0f0;
+      --badge-bg: #e5e5e5;
+      --badge-text: #262626;
       --btn-bg: #111111;
       --btn-text: #ffffff;
       --danger: #b91c1c;
@@ -35,6 +34,8 @@
         --text: #ffffff;
         --text-muted: #a3a3a3;
         --icon-bg: #2a2a2a;
+        --badge-bg: #333333;
+        --badge-text: #e5e5e5;
         --btn-bg: #ffffff;
         --btn-text: #141414;
         --danger: #f87171;
@@ -224,7 +225,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       font-size: 0.78rem;
       color: var(--text-muted);
     }
@@ -249,6 +250,42 @@
       color: var(--text);
     }
 
+    /* ---- SUBFOLDER BAR ---- */
+    .folder-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .back-btn {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .back-btn:active { transform: scale(0.97); }
+
+    .folder-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ---- GRID & CARDS ---- */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -256,6 +293,7 @@
     }
 
     .card {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -266,6 +304,9 @@
       padding: 20px 14px;
       text-decoration: none;
       color: inherit;
+      font: inherit;
+      width: 100%;
+      cursor: pointer;
       box-shadow: var(--shadow);
       transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
@@ -277,6 +318,20 @@
 
     .card:active {
       transform: scale(0.97);
+    }
+
+    .folder-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--border);
+      letter-spacing: 0.02em;
     }
 
     .icon {
@@ -327,7 +382,7 @@
   <section id="loginScreen" class="login-screen">
     <form id="loginForm" class="login-card">
       <div class="login-logo">
-        <img src="./icon-512.png" alt="SCANDIA Hub" onerror="this.parentElement.textContent='S'">
+        <img src="https://scandiabotanisquarebogor-hue.github.io/my-hub/icon-512.png" alt="SCANDIA Hub" onerror="this.parentElement.textContent='S'">
       </div>
       <h1>SCANDIA BOTANI</h1>
       <p class="sub">One Screen For All — Masukkan NIK Karyawan</p>
@@ -350,7 +405,7 @@
       <header class="header">
         <div class="brand-row">
           <div class="logo-wrap">
-            <img src="./icon-512.png" alt="SCANDIA Hub" onerror="this.parentElement.textContent='S'">
+            <img src="https://scandiabotanisquarebogor-hue.github.io/my-hub/icon-512.png" alt="SCANDIA Hub" onerror="this.parentElement.textContent='S'">
           </div>
           <div class="brand">
             <h1>SCANDIA BOTANI</h1>
@@ -362,6 +417,11 @@
       <div class="user-bar">
         <span>Halo, <strong id="userName"></strong> (<span id="userNik"></span>)</span>
         <button id="logoutBtn" class="logout-btn" type="button">Keluar</button>
+      </div>
+
+      <div id="folderBar" class="folder-bar hidden">
+        <button id="backBtn" class="back-btn" type="button">← Kembali</button>
+        <span id="folderTitle" class="folder-title"></span>
       </div>
 
       <main id="grid" class="grid"></main>
@@ -387,19 +447,41 @@
         name: 'MONITORING DASHBOARD',
         desc: 'Track orders, revenue, and sales activity in one place',
         icon: 'https://scandiabotanisquarebogor-hue.github.io/sales-insight/icon-192.png',
-        fallback: '📦',
-        url: 'https://scandiabotanisquarebogor-hue.github.io/sales-insight/'
+        fallback: '📊',
+        children: [
+          {
+            name: 'Dashboard Utama',
+            desc: 'Sales Insight Utama',
+            icon: 'https://scandiabotanisquarebogor-hue.github.io/sales-insight/icon-192.png',
+            fallback: '📈',
+            url: 'https://scandiabotanisquarebogor-hue.github.io/sales-insight/'
+          },
+          {
+            name: 'Subfolder 1',
+            desc: 'Ganti nama & path subfolder kamu',
+            icon: 'https://scandiabotanisquarebogor-hue.github.io/sales-insight/kunjungan/icon-192.png',
+            fallback: '🗂️',
+            url: 'https://scandiabotanisquarebogor-hue.github.io/sales-insight/kunjungan/'
+          },
+          {
+            name: 'Subfolder 2',
+            desc: 'Ganti nama & path subfolder kamu',
+            icon: 'https://scandiabotanisquarebogor-hue.github.io/sales-insight/sales-report/icon-192.png',
+            fallback: '📁',
+            url: 'https://scandiabotanisquarebogor-hue.github.io/sales-insight/sales-report/'
+          }
+        ]
       },
       {
         name: 'E-VIRTUAL PRODUCT',
         desc: 'Product',
         icon: 'https://scandiabotanisquarebogor-hue.github.io/katalog-3d/icon-192.png',
-        fallback: '⏱️',
+        fallback: '📦',
         url: 'https://scandiabotanisquarebogor-hue.github.io/katalog-3d/'
       },
       {
-        name: 'SLIDE OPS',
-        desc: 'Slide Report & Presentation',
+        name: 'SlideOps',
+        desc: 'Laporan Slide & Presentasi',
         icon: 'https://scandiabotanisquarebogor-hue.github.io/scandia-training-pwa/slideops.png',
         fallback: '📊',
         url: 'https://scandiabotanisquarebogor-hue.github.io/scandia-training-pwa/'
@@ -421,11 +503,31 @@
     const userNameEl = document.getElementById('userName');
     const userNikEl = document.getElementById('userNik');
     const logoutBtn = document.getElementById('logoutBtn');
+    const folderBar = document.getElementById('folderBar');
+    const folderTitle = document.getElementById('folderTitle');
+    const backBtn = document.getElementById('backBtn');
     const grid = document.getElementById('grid');
 
-    function renderApps() {
-      grid.innerHTML = APPS.map(a => `
-        <a class="card" href="${a.url}">
+    let navStack = [];
+
+    function getCurrentItems() {
+      if (navStack.length === 0) return APPS;
+      return navStack[navStack.length - 1].children || [];
+    }
+
+    function renderGrid() {
+      const items = getCurrentItems();
+
+      if (navStack.length === 0) {
+        folderBar.classList.add('hidden');
+      } else {
+        folderBar.classList.remove('hidden');
+        folderTitle.textContent = navStack.map(f => f.name).join(' / ');
+      }
+
+      grid.innerHTML = items.map((a, idx) => {
+        const isFolder = Array.isArray(a.children) && a.children.length > 0;
+        const inner = `
           <div class="icon">
             <img
               src="${a.icon}"
@@ -435,16 +537,57 @@
           </div>
           <p class="name">${a.name}</p>
           <p class="desc">${a.desc}</p>
-        </a>
-      `).join('');
+        `;
+
+        if (isFolder) {
+          return `
+            <button type="button" class="card" data-folder-idx="${idx}">
+              <span class="folder-badge">${a.children.length} Menu</span>
+              ${inner}
+            </button>
+          `;
+        }
+
+        return `
+          <a class="card" href="${a.url}" target="_blank" rel="noopener">
+            ${inner}
+          </a>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-folder-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const folder = items[Number(btn.dataset.folderIdx)];
+          if (folder && Array.isArray(folder.children)) {
+            navStack.push(folder);
+            try { history.pushState({ depth: navStack.length }, ''); } catch (e) {}
+            renderGrid();
+          }
+        });
+      });
     }
+
+    backBtn.addEventListener('click', () => {
+      if (navStack.length > 0) {
+        navStack.pop();
+        renderGrid();
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      if (navStack.length > 0) {
+        navStack.pop();
+        renderGrid();
+      }
+    });
 
     function showHub(nik, name) {
       userNameEl.textContent = name;
       userNikEl.textContent = nik;
       loginScreen.classList.add('hidden');
       hubScreen.classList.remove('hidden');
-      renderApps();
+      navStack = [];
+      renderGrid();
     }
 
     function showLogin() {
@@ -452,12 +595,11 @@
       loginScreen.classList.remove('hidden');
       nikInput.value = '';
       loginError.textContent = '';
+      navStack = [];
     }
 
     let savedNik = null;
-    try {
-      savedNik = localStorage.getItem(STORAGE_KEY);
-    } catch (e) {}
+    try { savedNik = localStorage.getItem(STORAGE_KEY); } catch (e) {}
 
     if (savedNik && EMPLOYEES[savedNik]) {
       showHub(savedNik, EMPLOYEES[savedNik]);
@@ -483,10 +625,6 @@
       try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
       showLogin();
     });
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js');
-    }
   </script>
 </body>
 </html>
