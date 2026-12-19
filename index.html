@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SCANDIA BOTANI</title>
+  <link rel="manifest" href="/my-hub/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/my-hub/icon-192.png">
+  <link rel="apple-touch-icon" href="/my-hub/icon-512.png">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f5">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141414">
   <style>
@@ -480,8 +483,8 @@
         url: 'https://scandiabotanisquarebogor-hue.github.io/katalog-3d/'
       },
       {
-        name: 'SlideOps',
-        desc: 'Laporan Slide & Presentasi',
+        name: 'SLIDEOPS',
+        desc: 'Slide Report & Presentation',
         icon: 'https://scandiabotanisquarebogor-hue.github.io/scandia-training-pwa/slideops.png',
         fallback: '📊',
         url: 'https://scandiabotanisquarebogor-hue.github.io/scandia-training-pwa/'
@@ -549,7 +552,7 @@
         }
 
         return `
-          <a class="card" href="${a.url}" target="_blank" rel="noopener">
+          <a class="card" href="${a.url}">
             ${inner}
           </a>
         `;
@@ -625,6 +628,10 @@
       try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
       showLogin();
     });
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/my-hub/sw.js');
+    }
   </script>
 </body>
 </html>
